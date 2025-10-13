@@ -6,6 +6,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(
     CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/bin/
 )
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
 
 include_directories(
 	include/
@@ -33,4 +34,14 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     dl
     pthread
     m
+)
+
+set(OPTITRACK_SENDER optitrack_sender)
+add_executable(${OPTITRACK_SENDER}
+    src/optitrack_sender.cpp
+)
+
+target_link_libraries(${OPTITRACK_SENDER}
+    m
+    NatNet
 )
